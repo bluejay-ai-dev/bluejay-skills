@@ -1,0 +1,48 @@
+---
+name: sdk-simulations
+description: Add a script to the user's codebase that runs a Bluejay simulation with the Bluejay SDK and fails when a test fails, plus an opt-in CI job. Use when the user wants to run Bluejay simulations from code or CI, "add a Bluejay test script", "run my simulation in CI", or invokes /bluejay:sdk-simulations. To create and run a simulation interactively over MCP instead, use /bluejay:onboard or /bluejay:run-simulation. For production monitoring use /bluejay:sdk-observability.
+---
+
+# Add a Bluejay simulation script
+
+Add a Bluejay simulation script to this codebase. Bluejay tests AI agents by calling or messaging them with simulated callers and scoring each conversation. Build a script the user can run locally or in CI that runs their Bluejay simulation and fails when a test fails. Add only this. Do not add observability or tracing. Do the work end to end and ask the user only for what you cannot find in the code.
+
+If the user has no simulation yet, offer /bluejay:onboard to create one, then use its ID as BLUEJAY_SIMULATION_ID.
+
+## API key
+
+The SDK reads `BLUEJAY_API_KEY` from the environment. If it is not set and not in the project's `.env`, ask the user to create one at https://app.getbluejay.ai/settings/api-keys and set it themselves. Never ask the user to paste the key into the chat, and never commit it.
+
+## SDK facts. Use only these APIs. Do not guess others.
+
+Install:
+- Python 3.10+: pip install "bluejay-sdk>=0.5.0". Use the project's package manager and lockfile.
+- Node.js 22+: package @getbluejay/sdk (preview tarball, not on npm yet). If it is not installed, ask the user for the tarball path.
+
+Configuration:
+- The API key comes from the BLUEJAY_API_KEY environment variable. Never hardcode it. Add it to .env.example (or the project's equivalent) and to the README.
+
+Client:
+- Python: from bluejay import BluejayClient, models. BluejayClient() calls the API. Do not turn on tracing.
+- Python asyncio apps: AsyncBluejayClient. Await its API methods.
+- Node.js: import { BluejayClient } from "@getbluejay/sdk"; new BluejayClient(). API methods return promises. Use snake_case request fields, such as simulation_id and simulation_run_id.
+
+API facts:
+- client.simulations.run(simulation_id="...") takes the ID as a string. It returns simulation_run_id and run_url as soon as the run is queued.
+- client.simulation_results.list(simulation_run_id, limit=100, offset=0) returns simulation_run with status ("RUNNING" or "COMPLETED"), tests_passed, tests_failed, total_tests, and success_rate. Each item in simulation_results has metrics, a list with name, value, and reasoning.
+- To create objects from code:
+  - client.custom_metrics.create(metrics=[models.CreateMetricRequest(name=..., response_type="pass_fail", prompt=..., agent_ids=[int(agent_id)])]).metrics[0].id
+  - client.simulations.create(agent_id=str(agent_id), name=..., max_call_duration=5, selected_custom_metrics=[metric_id]).simulation_id, which is a number
+  - client.digital_humans.create(simulation_ids=[simulation_id], digital_humans=[models.DigitalHumanRequestData(name=..., intent=..., success_criteria=...)]). Check the errors field of the response.
+
+What to build:
+- A script, such as scripts/run_bluejay_simulation.py, that reads BLUEJAY_SIMULATION_ID, queues the run, polls every 15 seconds with a 30 minute timeout, prints run_url, the pass count, and the reasoning of each failed metric, and exits with code 1 if any test failed.
+- If the repository has CI config, add an opt-in job that runs the script with BLUEJAY_API_KEY and BLUEJAY_SIMULATION_ID from CI secrets.
+- Do not run the script without asking the user. Each run places real test calls and uses credits.
+
+## Check your work
+
+- Install dependencies and run the project's lint, type check, and tests.
+- Finish with a list of the files you changed, the environment variables and CI secrets the user needs to set, and the command to run the script.
+
+Full docs: https://docs.getbluejay.ai/sdk/simulations

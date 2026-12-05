@@ -9,7 +9,13 @@ Bluejay voice/chat agent testing, evaluation, observability, and self-improvemen
 /plugin install bluejay@bluejay-skills
 ```
 
-Then run `/mcp`, pick `bluejay`, and sign in with your Bluejay account in the browser. Pick the organization and workspace Claude should work in, and you're connected.
+Other coding agents (Cursor, Codex, Gemini CLI, and more) can install the skills with:
+
+```
+npx skills add bluejay-ai-dev/bluejay-skills
+```
+
+In Claude Code, run `/mcp`, pick `bluejay`, and sign in with your Bluejay account in the browser. Pick the organization and workspace Claude should work in, and you're connected.
 
 For CI or other non-interactive use, set an API key instead (app.getbluejay.ai → Settings → API Keys) and the sign-in is skipped:
 
@@ -43,6 +49,13 @@ Same skills as the Bluejay AI assistant in the app, now runnable from Claude Cod
 | `/bluejay:agent-onboard` | Create a brand-new agent, then smoke-test it |
 | `/bluejay:new-agent-smoke-test` | Quick end-to-end health check (small sim + 3-5 sanity personas) |
 | `/bluejay:persona-suite` | Turn a short brief into a diverse, runnable set of test digital humans |
+
+**Add Bluejay to your code**
+
+| Skill | What it does |
+|---|---|
+| `/bluejay:sdk-observability` | Add the Bluejay SDK so every production conversation shows up in Logs with its trace |
+| `/bluejay:sdk-simulations` | Add a script and opt-in CI job that runs a simulation and fails on a failed test |
 
 **Running tests**
 
