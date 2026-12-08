@@ -54,22 +54,7 @@ Conversations alone give Logs, metrics, issues, alerts, and dashboards. Traces a
 
 ### 3. Check the API key and the Bluejay MCP
 
-API key: only the SDK, OpenTelemetry, and API paths need one; skip this part on the voice platform and upload paths. Those paths read `BLUEJAY_API_KEY`. Check that the name is set in the environment or in the project's `.env` with `grep -q '^BLUEJAY_API_KEY=.' .env && echo present`. Check the name only; never print or read the value. Never ask the user to paste any key or secret into the chat, and never commit one.
-
-If the key is missing and the user's prompt contains a setup token (a value starting with `bjs_`), exchange it now. The user's prompt asked for this, so it does not wait for the plan approval at step 5:
-
-1. If `git ls-files --error-unmatch .env` succeeds, `.env` is tracked by git: do not write to it; tell the user and use the hand step below. Otherwise make sure `.env` is listed in `.gitignore`.
-2. From the directory whose `.env` the app loads, run this exactly once, with the token in place of `bjs_...` and the exchange URL from the prompt if it gives one (otherwise the one below). Change nothing else. Never retry it, never send its output anywhere but `.env`, and never print the result:
-
-   ```bash
-   curl -fsS -X POST https://api.getbluejay.ai/v1/api-keys/setup-tokens/exchange -H "X-Bluejay-Setup-Token: bjs_..." >> .env
-   ```
-
-   In Windows PowerShell run `curl.exe` with the same arguments and pipe it to `Add-Content -Encoding utf8 .env` instead of `>> .env`.
-3. Confirm with `grep -q '^BLUEJAY_API_KEY=.' .env && echo present`. Never read or print the value.
-4. If `curl` failed, tell the user from the HTTP status in its error line: 410, the setup token expired; 409, it was already used and Bluejay revoked the key it made; for either, click **Copy prompt** on the Models page again and paste the new prompt. 403 or 404: they no longer have access to that workspace. Anything else: use the hand step.
-
-Hand step, when there is no setup token or the exchange failed: ask the user to create a key at https://app.getbluejay.ai/settings/api-keys, in the workspace they want this data in, and to set `BLUEJAY_API_KEY` themselves.
+API key: only the SDK, OpenTelemetry, and API paths need one; skip this part on the voice platform and upload paths. Those paths read `BLUEJAY_API_KEY`. Check that the name is set in the environment or in the project's `.env`. Check the name only; never print or read the value. If it is missing, ask the user to create a key at https://app.getbluejay.ai/settings/api-keys, in the workspace they want this data in, and to set it themselves. Never ask the user to paste any key or secret into the chat, and never commit one.
 
 MCP: check whether the Bluejay MCP tools (`list_agents`, `get_agent`, `list_conversations`, `get_conversation`, `get_trace`) are available in this session. If they are, use them in steps 4 and 8, and make sure they are signed in to the same workspace as the API key. If they are not, continue without them; step 9 tells the user how to add the MCP.
 
@@ -129,7 +114,7 @@ Without the MCP: tell the user to open Logs in Bluejay and find the test convers
 
 Finish with:
 - What you changed, or what the user set up.
-- For code paths: the environment variables to set in every environment that runs this code, production included. If a setup token made the key, it is for local use: for production, create a separate key in Settings → API Keys and put it in the deployment's secret store, so revoking one does not break the other.
+- For code paths: the environment variables to set in every environment that runs this code, production included.
 - What you verified in step 8, or what the user should check in Logs.
 - On a path without traces: one line saying that if part of the agent runs in the user's own code (a backend its tools call, for example), the SDK path can add traces for that part. Say it once and do not push.
 - If the MCP was not connected: add it with `claude mcp add --transport http bluejay https://api.getbluejay.ai/mcp`, then sign in with `/mcp` in a new session. Other clients: https://docs.getbluejay.ai/mcp/overview
