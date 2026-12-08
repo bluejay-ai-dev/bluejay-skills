@@ -20,7 +20,7 @@ Copy this checklist into your reply and tick each step as you finish it. Do the 
 - [ ] 6. Connect, following the path
 - [ ] 7. Run one real conversation
 - [ ] 8. Verify it arrived in Bluejay
-- [ ] 9. Report
+- [ ] 9. Report and next steps
 ```
 
 ### 1. Find out how the agent runs
@@ -94,7 +94,12 @@ Do the section below for the chosen path.
 
 ### 7. Run one real conversation
 
-- Code paths: if `BLUEJAY_API_KEY` is still empty, ask the user to fill it in and wait. Then run the app, its test harness, or a short script through the connected code so one real conversation happens. Confirm the code logged no Bluejay errors. A bad key or unreachable endpoint does not raise: it shows only as a log line starting `Failed to export`, or as a 401 from the API.
+- Code paths: if `BLUEJAY_API_KEY` is still empty, stop and give the user these steps, then wait until they say it is done:
+  1. Open https://app.getbluejay.ai/settings/api-keys, in the workspace they want this data in, and create a key.
+  2. Open `.env` in this project (give its path) and paste the key after `BLUEJAY_API_KEY=`. Not in the chat.
+  3. Tell you when it is saved.
+
+  Check it with `grep -q '^BLUEJAY_API_KEY=.' .env && echo present`, never by reading the value. Then run the app, its test harness, or a short script through the connected code so one real conversation happens. Confirm the code logged no Bluejay errors. A bad key or unreachable endpoint does not raise: it shows only as a log line starting `Failed to export`, or as a 401 from the API.
 - Voice platform path: ask the user to place one call to the agent on the platform and to tell you when it has ended.
 - Upload path: ask the user to upload one call on the Logs page.
 
@@ -110,14 +115,18 @@ With the MCP:
 
 Without the MCP: tell the user to open Logs in Bluejay and find the test conversation (and its trace, on paths that send one).
 
-### 9. Report
+### 9. Report and next steps
 
-Finish with:
+Finish with a short report:
 - What you changed, or what the user set up.
-- For code paths: the environment variables to set in every environment that runs this code, production included.
 - What you verified in step 8, or what the user should check in Logs.
+- For code paths, before this runs in production: set `BLUEJAY_API_KEY` and `BLUEJAY_EXTERNAL_AGENT_ID` in the deployment's secret store or environment, using a separate key from Settings → API Keys so revoking one does not break the other.
 - On a path without traces: one line saying that if part of the agent runs in the user's own code (a backend its tools call, for example), the SDK path can add traces for that part. Say it once and do not push.
-- If the MCP was not connected: add it with `claude mcp add --transport http bluejay https://api.getbluejay.ai/mcp`, then sign in with `/mcp` in a new session. Other clients: https://docs.getbluejay.ai/mcp/overview
+
+Then a "Next steps" list, one line each:
+- **Bluejay in Slack:** Settings → Integrations → Slack (https://app.getbluejay.ai/settings/integrations). Mention @Bluejay in a channel or DM it to ask about production calls, run simulations and set schedules; it flags broken calls in Slack.
+- **Bluejay MCP** (skip if it is already connected): `claude mcp add --transport http bluejay https://api.getbluejay.ai/mcp`, then sign in with `/mcp` in a new session, so the coding agent can read conversations and traces. Other clients: https://docs.getbluejay.ai/mcp/overview
+- **Tests before changes ship:** the `sdk-simulations` skill adds a script and CI job that runs Bluejay simulations against this agent.
 
 ## SDK path
 
