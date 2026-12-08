@@ -9,7 +9,7 @@ Bluejay monitors AI agents that talk over voice, chat, SMS, or email. Get every 
 
 ## Checklist
 
-Copy this checklist into your reply and tick each step as you finish it. Do the steps in order. Ask the user only for what you cannot find yourself. Questions about missing information can come at any step; the only approval to wait for is the plan at step 5.
+Copy this checklist into your reply and tick each step as you finish it. Do the steps in order. Ask the user only for what you cannot find yourself. Questions about missing information can come at any step; the only approval to wait for is the plan at step 5. Before that approval, only read: do not install packages, edit files, or create anything in Bluejay.
 
 ```
 - [ ] 1. Find out how the agent runs
@@ -54,7 +54,7 @@ Conversations alone give Logs, metrics, issues, alerts, and dashboards. Traces a
 
 ### 3. Check the API key and the Bluejay MCP
 
-API key: only the SDK, OpenTelemetry, and API paths need one; skip this part on the voice platform and upload paths. Those paths read `BLUEJAY_API_KEY`. Check that the name is set in the environment or in the project's `.env`. Check the name only; never print or read the value. If it is missing, ask the user to create a key at https://app.getbluejay.ai/settings/api-keys, in the workspace they want this data in, and to set it themselves. Never ask the user to paste any key or secret into the chat, and never commit one.
+API key: only the SDK, OpenTelemetry, and API paths need one; skip this part on the voice platform and upload paths. Those paths read `BLUEJAY_API_KEY`. Check that the name is set in the environment or in the project's `.env`. Check the name only; never print or read the value. If it is missing, note it for the plan: after approval you add a `BLUEJAY_API_KEY=` placeholder to `.env` (making sure `.env` is in `.gitignore`), and the user creates a key at https://app.getbluejay.ai/settings/api-keys, in the workspace they want this data in, and fills it in themselves. Never ask the user to paste any key or secret into the chat, and never commit one.
 
 MCP: check whether the Bluejay MCP tools (`list_agents`, `get_agent`, `list_conversations`, `get_conversation`, `get_trace`) are available in this session. If they are, use them in steps 4 and 8, and make sure they are signed in to the same workspace as the API key. If they are not, continue without them; step 9 tells the user how to add the MCP.
 
@@ -83,7 +83,7 @@ Show the user, in a few lines:
 - The path, and what it sends (from step 2).
 - What you will change: files for the code paths; for the voice platform path, the steps the user will do in Bluejay and in the platform.
 - The Bluejay agent, and any agent you will create or update.
-- The environment variables to set.
+- The environment variables to set, and whether the user still needs to create the API key.
 - For code paths: whether you recommend PII redaction, and why. Recommend it when real conversations can carry names, phone numbers, addresses, account numbers, health, or payment details.
 
 Wait for one approval. Then do steps 6 to 9 without stopping, unless something blocks you. Make the agent change from step 4 first, if there is one.
@@ -94,7 +94,7 @@ Do the section below for the chosen path.
 
 ### 7. Run one real conversation
 
-- Code paths: run the app, its test harness, or a short script through the connected code so one real conversation happens. Confirm the code logged no Bluejay errors. A bad key or unreachable endpoint does not raise: it shows only as a log line starting `Failed to export`, or as a 401 from the API.
+- Code paths: if `BLUEJAY_API_KEY` is still empty, ask the user to fill it in and wait. Then run the app, its test harness, or a short script through the connected code so one real conversation happens. Confirm the code logged no Bluejay errors. A bad key or unreachable endpoint does not raise: it shows only as a log line starting `Failed to export`, or as a 401 from the API.
 - Voice platform path: ask the user to place one call to the agent on the platform and to tell you when it has ended.
 - Upload path: ask the user to upload one call on the Logs page.
 
