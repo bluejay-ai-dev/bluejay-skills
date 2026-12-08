@@ -54,7 +54,7 @@ Same skills as the Bluejay AI assistant in the app, now runnable from Claude Cod
 
 | Skill | What it does |
 |---|---|
-| `/bluejay:observability` | Connect production conversations to Logs: the SDK for your own code, or a Vapi, Retell, ElevenLabs or Bland connection, OpenTelemetry or the API |
+| `/bluejay:observability-setup` | Connect production conversations to Logs: the SDK for your own code, or a Vapi, Retell, ElevenLabs or Bland connection, OpenTelemetry or the API |
 | `/bluejay:sdk-simulations` | Add a script and opt-in CI job that runs a simulation and fails on a failed test |
 
 **Running tests**

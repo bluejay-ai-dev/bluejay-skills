@@ -1,6 +1,6 @@
 ---
-name: observability
-description: Connect an agent's production conversations to Bluejay so they show up in Logs, with traces where the setup can send them. Asks how the agent runs, then takes the matching path - the Bluejay SDK for agents in the user's own code (LiveKit, Pipecat, chat/SMS handlers, custom voice, Python or Node.js), a voice platform connection (Vapi, Retell, ElevenLabs, Bland), OpenTelemetry, or the evaluate API - and checks that a real conversation arrived. Use when the user wants to monitor, trace, or log their agent's real conversations with Bluejay, "add Bluejay observability", "send my calls to Bluejay", "instrument my agent", or invokes /bluejay:observability. For tests and simulations from code use /bluejay:sdk-simulations.
+name: observability-setup
+description: Connect an agent's production conversations to Bluejay so they show up in Logs, with traces where the setup can send them. Asks how the agent runs, then takes the matching path - the Bluejay SDK for agents in the user's own code (LiveKit, Pipecat, chat/SMS handlers, custom voice, Python or Node.js), a voice platform connection (Vapi, Retell, ElevenLabs, Bland), OpenTelemetry, or the evaluate API - and checks that a real conversation arrived. Use when the user wants to monitor, trace, or log their agent's real conversations with Bluejay, "add Bluejay observability", "send my calls to Bluejay", "instrument my agent", or invokes /bluejay:observability-setup. For tests and simulations from code use /bluejay:sdk-simulations.
 ---
 
 # Connect production conversations to Bluejay
