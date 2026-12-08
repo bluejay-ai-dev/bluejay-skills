@@ -1,6 +1,6 @@
 ---
 name: sdk-simulations
-description: Add a script to the user's codebase that runs a Bluejay simulation with the Bluejay SDK and fails when a test fails, plus an opt-in CI job. Use when the user wants to run Bluejay simulations from code or CI, "add a Bluejay test script", "run my simulation in CI", or invokes /bluejay:sdk-simulations. To create and run a simulation interactively over MCP instead, use /bluejay:onboard or /bluejay:run-simulation. For production monitoring use /bluejay:sdk-observability.
+description: Add a script to the user's codebase that runs a Bluejay simulation with the Bluejay SDK and fails when a test fails, plus an opt-in CI job. Use when the user wants to run Bluejay simulations from code or CI, "add a Bluejay test script", "run my simulation in CI", or invokes /bluejay:sdk-simulations. To create and run a simulation interactively over MCP instead, use /bluejay:onboard or /bluejay:run-simulation. For production monitoring use /bluejay:observability.
 ---
 
 # Add a Bluejay simulation script

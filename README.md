@@ -50,11 +50,11 @@ Same skills as the Bluejay AI assistant in the app, now runnable from Claude Cod
 | `/bluejay:new-agent-smoke-test` | Quick end-to-end health check (small sim + 3-5 sanity personas) |
 | `/bluejay:persona-suite` | Turn a short brief into a diverse, runnable set of test digital humans |
 
-**Add Bluejay to your code**
+**Connect Bluejay to your agent**
 
 | Skill | What it does |
 |---|---|
-| `/bluejay:sdk-observability` | Add the Bluejay SDK so every production conversation shows up in Logs with its trace |
+| `/bluejay:observability` | Connect production conversations to Logs: the SDK for your own code, or a Vapi, Retell, ElevenLabs or Bland connection, OpenTelemetry or the API |
 | `/bluejay:sdk-simulations` | Add a script and opt-in CI job that runs a simulation and fails on a failed test |
 
 **Running tests**
