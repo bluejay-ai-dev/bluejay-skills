@@ -17,7 +17,7 @@ The SDK reads `BLUEJAY_API_KEY` from the environment. If it is not set and not i
 
 Install:
 - Python 3.10+: pip install "bluejay-sdk>=0.5.0". Use the project's package manager and lockfile.
-- Node.js 22+: package @getbluejay/sdk (preview tarball, not on npm yet). If it is not installed, ask the user for the tarball path.
+- Node.js 22+: npm install @bluejay-ai/sdk
 
 Configuration:
 - The API key comes from the BLUEJAY_API_KEY environment variable. Never hardcode it. Add it to .env.example (or the project's equivalent) and to the README.
@@ -25,7 +25,7 @@ Configuration:
 Client:
 - Python: from bluejay import BluejayClient, models. BluejayClient() calls the API. Do not turn on tracing.
 - Python asyncio apps: AsyncBluejayClient. Await its API methods.
-- Node.js: import { BluejayClient } from "@getbluejay/sdk"; new BluejayClient(). API methods return promises. Use snake_case request fields, such as simulation_id and simulation_run_id.
+- Node.js: import { BluejayClient } from "@bluejay-ai/sdk"; new BluejayClient(). API methods return promises. Use snake_case request fields, such as simulation_id and simulation_run_id.
 
 API facts:
 - client.simulations.run(simulation_id="...") takes the ID as a string. It returns simulation_run_id and run_url as soon as the run is queued.
